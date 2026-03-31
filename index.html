@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Esercizio Patente</title>
+    <style>
+        /* Stile generale della pagina */
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        /* Il contenitore bianco (la "scheda") */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+        }
+
+        /* Stile dei campi di testo */
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* Serve a non far uscire l'input dai bordi */
+        }
+
+        /* Stile del pulsante */
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        /* Spazio per il risultato */
+        #risultato {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        img {
+            margin-top: 15px;
+            border-radius: 8px;
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Verifica Età</h2>
+        <input type="text" id="n" placeholder="Nome">
+        <input type="text" id="c" placeholder="Cognome">
+        <input type="number" id="e" placeholder="Età">
+        <button onclick="controlla()">Verifica</button>
+
+        <div id="risultato"></div>
+    </div>
+
+    <script>
+        function controlla() {
+            let nome = document.getElementById('n').value;
+            let eta = document.getElementById('e').value;
+            let res = document.getElementById('risultato');
+
+            if (eta >= 18) {
+                res.innerHTML = `Patente B per ${nome} <br> <img src="patenteB.jpg">`;
+            } else if (eta >= 16) {
+                res.innerHTML = `Patente A per ${nome} <br> <img src="patenteA.jpg">`;
+            } else {
+                res.innerHTML = "Riprova quando sarai più grande";
+            }
+        }
+    </script>
+
+</body>
+</html>
